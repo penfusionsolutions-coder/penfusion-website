@@ -42,41 +42,19 @@ for i,(w,c) in enumerate([(200,"#7C3AED"),(160,"#8B5CF6"),(120,"#A78BFA"),(80,"#
     s+=f'<rect x="790" y="{y}" width="{w}" height="22" rx="6" fill="{c}"/>'
 imgs['consulting']=s
 
-# 3 Real estate: skyline with data pins
-s='<circle cx="600" cy="620" r="520" fill="url(#glow)"/>'
-random.seed(3); x=60
-while x<1140:
-    w=random.choice([70,90,110,130]); h=random.randint(140,380)
-    s+=f'<rect x="{x}" y="{520-h}" width="{w}" height="{h}" fill="#16213A" stroke="#475569" stroke-width="2"/>'
-    for wy in range(520-h+24,500,34):
-        for wx in range(x+14,x+w-14,24):
-            on=random.random()<.22
-            s+=f'<rect x="{wx}" y="{wy}" width="10" height="14" fill="{"#C4B5FD" if on else "#334155"}" opacity="{1 if on else .7}"/>'
-    x+=w+random.randint(8,22)
-s+='<line x1="0" y1="520" x2="1200" y2="520" stroke="#64748B" stroke-width="2"/><rect x="0" y="521" width="1200" height="80" fill="#0B1120"/>'
-for px,py,lbl in [(250,190,"Yield 7.2%"),(640,120,"Occupancy 96%"),(960,210,"NOI +12%")]:
-    s+=f'<line x1="{px}" y1="{py+24}" x2="{px}" y2="{py+90}" stroke="#A78BFA" stroke-width="2" stroke-dasharray="4 5"/><circle cx="{px}" cy="{py+94}" r="6" fill="#A78BFA"/>'
-    tw=len(lbl)*12+40
-    s+=f'<rect x="{px-tw/2}" y="{py-24}" width="{tw}" height="48" rx="24" fill="#7C3AED"/><text x="{px}" y="{py+7}" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="700">{lbl}</text>'
-imgs['realestate']=s
-
-# 4 Freight: route network map
-s='<circle cx="700" cy="300" r="440" fill="url(#glow)"/>'
-random.seed(11)
-for i in range(260):
-    x=random.randint(80,1120); y=random.randint(60,540)
-    s+=f'<circle cx="{x}" cy="{y}" r="2" fill="#475569" opacity=".6"/>'
-hubs={'A':(170,420),'B':(420,180),'C':(610,380),'D':(860,150),'E':(1030,400),'F':(330,520)}
-for a,b in [('A','B'),('B','D'),('A','C'),('C','E'),('D','E'),('F','C'),('B','C')]:
-    (x1,y1),(x2,y2)=hubs[a],hubs[b]; cx=(x1+x2)/2; cy=min(y1,y2)-60
-    s+=f'<path d="M{x1} {y1} Q{cx} {cy} {x2} {y2}" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="6 8"/>'
-(x1,y1),(x2,y2)=hubs['A'],hubs['C']; s+=f'<path d="M{x1} {y1} Q{(x1+x2)/2} {min(y1,y2)-60} {x2} {y2}" fill="none" stroke="#A78BFA" stroke-width="5" stroke-linecap="round"/>'
-(x1,y1),(x2,y2)=hubs['C'],hubs['E']; s+=f'<path d="M{x1} {y1} Q{(x1+x2)/2} {min(y1,y2)-60} {x2} {y2}" fill="none" stroke="#A78BFA" stroke-width="5" stroke-linecap="round"/>'
-for k,(x,y) in hubs.items():
-    s+=f'<circle cx="{x}" cy="{y}" r="30" fill="#7C3AED" opacity=".22" filter="url(#blur)"/><circle cx="{x}" cy="{y}" r="13" fill="#0F172A" stroke="#C4B5FD" stroke-width="4"/>'
-# truck card
-s+='<g transform="translate(470,230)"><rect width="260" height="84" rx="16" fill="#1E293B" stroke="#334155" stroke-width="2"/><g transform="translate(22,22)" fill="none" stroke="#C4B5FD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M0 6h26v22H0z"/><path d="M26 12h9l7 8v8H26z"/><circle cx="8" cy="32" r="4"/><circle cx="34" cy="32" r="4"/></g><text x="86" y="38" fill="#E2E8F0" font-size="19" font-weight="700">Load #4821</text><text x="86" y="62" fill="#34D399" font-size="16" font-weight="600">On time · ETA 2h 10m</text></g>'
-imgs['freight']=s
+# 3 Talent: candidate shortlist with match scores
+s='<circle cx="760" cy="260" r="420" fill="url(#glow)"/><circle cx="160" cy="560" r="300" fill="url(#glow2)"/>'
+rows=[("Senior AI Engineer",96,"#A78BFA"),("Cloud Architect",91,"#8B5CF6"),("Business Analyst",88,"#7C3AED")]
+for i,(role,score,c) in enumerate(rows):
+    y=90+i*150; x=180+i*40
+    s+=f'<rect x="{x}" y="{y}" width="760" height="120" rx="20" fill="#1E293B" stroke="{"#7C3AED" if i==0 else "#334155"}" stroke-width="2"/>'
+    s+=f'<circle cx="{x+64}" cy="{y+60}" r="34" fill="#334155"/><circle cx="{x+64}" cy="{y+50}" r="13" fill="#64748B"/><path d="M{x+40} {y+86} a24 20 0 0 1 48 0" fill="#64748B"/>'
+    s+=f'<text x="{x+122}" y="{y+52}" fill="#F1F5F9" font-size="26" font-weight="700" font-family="Plus Jakarta Sans, Inter">{role}</text>'
+    s+=f'<rect x="{x+122}" y="{y+70}" width="120" height="10" rx="5" fill="#475569"/><rect x="{x+252}" y="{y+70}" width="80" height="10" rx="5" fill="#334155"/>'
+    s+=f'<rect x="{x+480}" y="{y+52}" width="160" height="14" rx="7" fill="#334155"/><rect x="{x+480}" y="{y+52}" width="{160*score/100:.0f}" height="14" rx="7" fill="{c}"/>'
+    s+=f'<text x="{x+660}" y="{y+68}" fill="#FFFFFF" font-size="26" font-weight="800">{score}%</text>'
+s+='<g transform="translate(1000,80)"><rect width="150" height="56" rx="28" fill="#34D399" fill-opacity=".14" stroke="#34D399" stroke-opacity=".5"/><text x="75" y="36" text-anchor="middle" fill="#6EE7B7" font-size="20" font-weight="700">Shortlisted</text></g>'
+imgs['talent']=s
 
 # 5 About: fusion
 s='<circle cx="600" cy="300" r="460" fill="url(#glow)"/><circle cx="820" cy="300" r="300" fill="url(#glow2)"/>'
