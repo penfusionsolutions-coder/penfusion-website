@@ -1,0 +1,12 @@
+{
+  "name": "penfusion-website",
+  "private": true,
+  "description": "PenFusion Solutions marketing site (static HTML + Tailwind CSS)",
+  "scripts": {
+    "build": "tailwindcss -i src/input.css -o css/site.css --minify",
+    "watch": "tailwindcss -i src/input.css -o css/site.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
